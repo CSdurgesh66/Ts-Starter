@@ -1,4 +1,5 @@
 import winston from 'winston'
+import { getCorrelationId } from '../utils/localstorage/asyncLocalStorage.js';
 
 const logger = winston.createLogger({
     format: winston.format.combine(
@@ -12,6 +13,7 @@ const logger = winston.createLogger({
                 level,
                 message,
                 timestamp,
+                correlationId:getCorrelationId(),
                 data
             }
 
