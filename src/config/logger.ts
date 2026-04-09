@@ -1,5 +1,6 @@
 import winston from 'winston'
 import { getCorrelationId } from '../utils/localstorage/asyncLocalStorage.js';
+import DailyRotateFile from 'winston-daily-rotate-file';
 
 const logger = winston.createLogger({
     format: winston.format.combine(
@@ -13,7 +14,7 @@ const logger = winston.createLogger({
                 level,
                 message,
                 timestamp,
-                correlationId:getCorrelationId(),
+                correlationId: getCorrelationId(),
                 data
             }
 
@@ -24,7 +25,13 @@ const logger = winston.createLogger({
     ),
 
     transports: [
-        new winston.transports.Console()
+        new winston.transports.Console(),
+        new DailyRotateFile({
+           filename: "logs/%DATE%-app.log",
+            datePattern: 'YYYY-MM-DD-HH',
+            maxSize: '20m',
+            maxFiles: '14d'
+        })
     ]
 })
 
